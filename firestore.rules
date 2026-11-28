@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 관리자(교사) UID 목록 — .env의 VITE_ADMIN_UIDS 값을 'npm run rules:sync'로 채웁니다.
+    function isAdmin() {
+      return request.auth != null
+          && request.auth.uid in ['vMUxN6yfoDTPkfz2nRkQltwbE4e2']; // ADMIN_UIDS: npm run rules:sync 로 자동 입력
+    }
+
+    // 학생 활동 제출
+    match /submissions/{id} {
+      // 로그인한 학생이 '자기 이름으로'만 새 기록을 만들 수 있음
+      allow create: if request.auth != null
+                    && request.resource.data.uid == request.auth.uid
+                    && request.resource.data.email == request.auth.token.email;
+      // 본인 기록 또는 관리자만 읽기 가능
+      allow read: if isAdmin()
+                  || (request.auth != null && resource.data.uid == request.auth.uid);
+      // 수정은 불가, 삭제는 관리자만 가능
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+  }
+}

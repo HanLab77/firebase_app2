@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>마음일기 | 선생님 대시보드</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="auth-loading dashboard-page">
+    <header class="site-header dash-header">
+      <div class="dash-header-inner">
+        <a href="/" class="logo"><span class="logo-mark">🌻</span> 마음일기 <span class="logo-sub">선생님 대시보드</span></a>
+        <a href="/" class="btn btn-ghost btn-sm">← 메인으로</a>
+      </div>
+    </header>
+
+    <main class="dashboard page-main">
+      <!-- ========== 왼쪽: 사용자 · 필터 ========== -->
+      <aside class="sidebar" aria-label="사용자 정보와 데이터 필터">
+        <div class="profile-card">
+          <img id="userPhoto" class="profile-photo" alt="" referrerpolicy="no-referrer" hidden />
+          <div class="profile-text">
+            <span class="role-tag">관리자</span>
+            <strong id="userName"></strong>
+            <span id="userEmail" class="profile-email"></span>
+          </div>
+          <button type="button" id="logoutBtn" class="icon-btn" title="로그아웃" aria-label="로그아웃">⎋</button>
+        </div>
+
+        <section class="side-block">
+          <div class="side-head">
+            <h2>📅 날짜 선택</h2>
+            <div class="side-actions">
+              <button type="button" id="selectAllDates" class="link-btn">전체</button>
+              <button type="button" id="clearDates" class="link-btn">해제</button>
+            </div>
+          </div>
+          <div id="dateList" class="date-list">
+            <p class="side-empty">불러오는 중…</p>
+          </div>
+        </section>
+
+        <section class="side-block grow">
+          <div class="side-head">
+            <h2>📝 제출 목록 <span id="submissionCount" class="count-badge">0</span></h2>
+          </div>
+          <label for="nameSearch" class="sr-only">이름 검색</label>
+          <input id="nameSearch" class="search-input" type="search" placeholder="🔍 이름으로 찾기" />
+          <ul id="submissionList" class="submission-list">
+            <li class="side-empty">날짜를 선택하면 제출 기록이 나타나요.</li>
+          </ul>
+        </section>
+      </aside>
+
+      <!-- ========== 가운데: 대화 내용 ========== -->
+      <section class="panel chat-panel" aria-labelledby="chatTitle">
+        <div class="panel-head">
+          <h2 id="chatTitle">💬 대화 내용</h2>
+          <span id="chatSubtitle" class="panel-sub"></span>
+        </div>
+        <div id="conversation" class="conversation">
+          <div class="panel-empty">
+            <div class="panel-empty-emoji">💬</div>
+            <p>왼쪽 목록에서 학생의 기록을 선택해 주세요.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 오른쪽: 활동 정보 ========== -->
+      <section class="panel info-panel" aria-labelledby="infoTitle">
+        <div class="panel-head">
+          <h2 id="infoTitle">📋 활동 정보</h2>
+        </div>
+        <div id="infoEmpty" class="panel-empty">
+          <div class="panel-empty-emoji">📋</div>
+          <p>기록을 선택하면 활동 정보가 표시돼요.</p>
+        </div>
+        <dl id="meta" class="meta" hidden></dl>
+      </section>
+    </main>
+
+    <script type="module" src="/src/admin.js"></script>
+  </body>
+</html>

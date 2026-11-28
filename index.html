@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>마음일기 | 오늘 하루를 나누는 시간</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="auth-loading">
+    <header class="site-header">
+      <div class="container">
+        <a href="/" class="logo"><span class="logo-mark">🌻</span> 마음일기</a>
+        <div id="userBox" class="user-box" hidden>
+          <img id="userPhoto" class="user-photo" alt="" referrerpolicy="no-referrer" hidden />
+          <span id="userName" class="user-name"></span>
+          <button type="button" id="logoutBtn" class="btn btn-ghost btn-sm">로그아웃</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- 소개 -->
+      <section class="hero">
+        <div class="hero-sun" aria-hidden="true">☀️</div>
+        <span class="hero-badge">중·고등학생 사회정서학습</span>
+        <h1>오늘 하루,<br /><span class="highlight">어떤 마음</span>이었나요?</h1>
+        <p class="hero-desc">
+          친구 같은 챗봇과 오늘의 학교 생활을 이야기하며<br />
+          나의 마음을 천천히 돌아보세요.
+        </p>
+      </section>
+
+      <!-- 로그인 전: Google 로그인 -->
+      <section id="loginSection" class="login-card" hidden>
+        <h2>먼저 로그인해 주세요</h2>
+        <p>학교 Google 계정으로 로그인하면 활동을 시작할 수 있어요.</p>
+        <button type="button" id="loginBtn" class="btn-google">
+          <svg viewBox="0 0 48 48" width="22" height="22" aria-hidden="true">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+          </svg>
+          Google 계정으로 로그인
+        </button>
+        <p id="loginStatus" class="login-status" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- 로그인 후: 역할 선택 -->
+      <section id="roleSection" hidden>
+        <p class="welcome"><strong id="welcomeName"></strong>님, 반가워요! 어디로 갈까요?</p>
+        <div class="role-cards" aria-label="입장할 페이지 선택">
+        <a href="/student.html" class="role-card student" id="studentBtn">
+          <div class="role-icon" aria-hidden="true">🎒</div>
+          <h2>학생으로 시작하기</h2>
+          <p>오늘 하루 학교 공부는 어땠는지 챗봇과 이야기 나누며 나의 마음을 돌아봐요.</p>
+          <span class="btn btn-primary">오늘의 마음 기록하기 →</span>
+        </a>
+
+        <a href="/teacherMonitor.html" class="role-card teacher" id="teacherBtn" hidden>
+          <div class="role-icon" aria-hidden="true">🍎</div>
+          <h2>선생님 대시보드</h2>
+          <p>학생들이 나눈 대화를 살펴보며 마음의 변화를 함께 지켜봐요.</p>
+          <span class="btn btn-secondary">대시보드 열기 →</span>
+        </a>
+        </div>
+      </section>
+
+      <!-- 활동 안내 -->
+      <section class="section">
+        <h2 class="section-title">이렇게 진행돼요</h2>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-emoji" aria-hidden="true">🔑</div>
+            <h3>로그인</h3>
+            <p>Google 계정으로 간편하게 들어와요.</p>
+          </li>
+          <li class="step">
+            <div class="step-emoji" aria-hidden="true">💬</div>
+            <h3>오늘 이야기 나누기</h3>
+            <p>챗봇과 오늘 학교 생활에 대해 3~7번 대화해요.</p>
+          </li>
+          <li class="step">
+            <div class="step-emoji" aria-hidden="true">💌</div>
+            <h3>제출하기</h3>
+            <p>대화를 끝내고 제출하면 선생님께 전달돼요.</p>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>네 마음은 소중해요 · 마음일기 🌻</p>
+    </footer>
+
+    <script type="module" src="/src/index.js"></script>
+  </body>
+</html>

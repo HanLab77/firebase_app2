@@ -1,0 +1,24 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    // 관리자(교사) UID 목록 — .env의 VITE_ADMIN_UIDS 값을 'npm run rules:sync'로 채웁니다.
+    function isAdmin() {
+      return request.auth != null
+          && request.auth.uid in ['vMUxN6yfoDTPkfz2nRkQltwbE4e2']; // ADMIN_UIDS: npm run rules:sync 로 자동 입력
+    }
+
+    // 학생 그림: drawings/{uid}/{파일명}.png
+    match /drawings/{uid}/{fileName} {
+      // 본인 폴더에만, 5MB 이하 PNG만 업로드 가능
+      allow create: if request.auth != null
+                    && request.auth.uid == uid
+                    && request.resource.contentType == 'image/png'
+                    && request.resource.size < 5 * 1024 * 1024;
+      // 본인 또는 관리자만 읽기 가능
+      allow read: if isAdmin() || (request.auth != null && request.auth.uid == uid);
+      allow update: if false;
+      allow delete: if isAdmin();
+    }
+  }
+}
